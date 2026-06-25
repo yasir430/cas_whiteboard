@@ -18,12 +18,13 @@ class Toolbar extends StatefulWidget {
     required this.onClear,
     required this.onUndo,
     required this.onRedo,
-    required this.onEraserTap,
+    required this.onEraserTap, // Changed to support sizing values
     required this.onPenTap,
     required this.tool,
     required this.onShapeSelected,
     required this.onHandTap
   });
+  
   final double height;
   final double width;
 
@@ -34,7 +35,7 @@ class Toolbar extends StatefulWidget {
   final VoidCallback onClear;
   final VoidCallback onUndo;
   final VoidCallback onRedo;
-  final VoidCallback onEraserTap;
+  final ValueChanged<double> onEraserTap; // Updated Type here
   final VoidCallback onPenTap;
   final VoidCallback onHandTap;
   final Tool tool;
@@ -55,7 +56,7 @@ class _ToolbarState extends State<Toolbar> {
           Expanded(
             flex: 10,
             child: Padding(
-              padding: EdgeInsetsGeometry.only(
+              padding: EdgeInsets.only( // Simplified from EdgeInsetsGeometry.only
                 bottom: widget.height * 0.02,
                 left: widget.width * 0.2,
                 right: widget.width * 0.2,
@@ -101,10 +102,46 @@ class _ToolbarState extends State<Toolbar> {
                       ),
                     ),
                     Spacer(flex: 10),
+                    
+                    // --- MODIFIED ERASER WIDGET ---
                     Expanded(
                       flex: 120,
-                      child: GestureDetector(
-                        onTap: widget.onEraserTap,
+                      child: PopupMenuButton<double>(
+                        color: Colors.white,
+                        tooltip: 'Eraser Sizes',
+                        onSelected: widget.onEraserTap,
+                        itemBuilder: (context) => const [
+                          PopupMenuItem(
+                            value: 10.0,
+                            child: Row(
+                              children: [
+                                Icon(Icons.circle, size: 10, color: Colors.black54),
+                                SizedBox(width: 12),
+                                Text('Small Eraser'),
+                              ],
+                            ),
+                          ),
+                          PopupMenuItem(
+                            value: 20.0,
+                            child: Row(
+                              children: [
+                                Icon(Icons.circle, size: 16, color: Colors.black54),
+                                SizedBox(width: 12),
+                                Text('Medium Eraser'),
+                              ],
+                            ),
+                          ),
+                          PopupMenuItem(
+                            value: 40.0,
+                            child: Row(
+                              children: [
+                                Icon(Icons.circle, size: 24, color: Colors.black54),
+                                SizedBox(width: 12),
+                                Text('Large Eraser'),
+                              ],
+                            ),
+                          ),
+                        ],
                         child: IconContainer(
                           opacity: widget.tool == Tool.eraser ? 0.2 : 0.0,
                           height: widget.height,
@@ -112,6 +149,8 @@ class _ToolbarState extends State<Toolbar> {
                         ),
                       ),
                     ),
+                    // --------------------------------
+
                     Spacer(flex: 30),
                     Expanded(flex: 3, child: Line(height: widget.height)),
                     Spacer(flex: 30),
@@ -119,7 +158,6 @@ class _ToolbarState extends State<Toolbar> {
                       flex: 727,
                       child: ColorsData(
                         selectedColor: widget.selectedColor,
-
                         onColorTap: widget.onColorTap,
                         height: widget.height,
                         width: widget.width,
@@ -164,7 +202,6 @@ class _ToolbarState extends State<Toolbar> {
                       flex: 120,
                       child: PopupMenuButton<ShapeType>(
                         color: Colors.white,
-
                         tooltip: 'Shapes',
                         onSelected: widget.onShapeSelected,
                         itemBuilder: (context) => const [
@@ -228,7 +265,6 @@ class _ToolbarState extends State<Toolbar> {
                         ),
                       ),
                     ),
-
                     Expanded(
                       flex: 120,
                       child: GestureDetector(
@@ -284,6 +320,7 @@ class _ToolbarState extends State<Toolbar> {
   }
 }
 
+// Keeping your other companion layout classes intact
 class IconTextContainer extends StatelessWidget {
   const IconTextContainer({
     super.key,
@@ -340,7 +377,6 @@ class IconContainer extends StatelessWidget {
       child: Center(
         child: SvgPicture.asset(
           height: height * 0.033,
-
           icon,
           colorFilter: ColorFilter.mode(Colors.black, BlendMode.srcIn),
         ),

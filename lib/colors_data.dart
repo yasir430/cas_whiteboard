@@ -82,27 +82,30 @@ class ColorsData extends StatelessWidget {
         Spacer(flex: 22),
         Expanded(
           flex: 174,
-          child: Container(
-            height: height * 0.05,
-            decoration: BoxDecoration(
-              color: Colors.blue.withValues(alpha: 0.0),
-              borderRadius: BorderRadius.circular(5),
-            ),
-            child: Center(
-              child: Container(
-                width: width * 0.015,
-                decoration: BoxDecoration(
-                  shape: BoxShape.circle,
-                  gradient: RadialGradient(
-                    colors: [
-                      Colors.white,
-                      Colors.black,
-                      Colors.red,
-                      Colors.blue,
-                      Colors.green,
-                      Colors.amber,
-                    ],
-                    stops: [0.15, 0.3, 0.45, 0.6, 0.75, 0.9],
+          child: GestureDetector(
+            onTap: () => onColorTap(PainterColors.gradient),
+            child: Container(
+              height: height * 0.05,
+              decoration: BoxDecoration(
+                color: selectedColor == PainterColors.gradient ? Colors.blue.withValues(alpha: 0.2) : Colors.blue.withValues(alpha: 0.0),
+                borderRadius: BorderRadius.circular(5),
+              ),
+              child: Center(
+                child: Container(
+                  width: width * 0.015,
+                  decoration: BoxDecoration(
+                    shape: BoxShape.circle,
+                    gradient: RadialGradient(
+                      colors: [
+                        Colors.white,
+                        Colors.black,
+                        Colors.red,
+                        Colors.blue,
+                        Colors.green,
+                        Colors.amber,
+                      ],
+                      stops: [0.15, 0.3, 0.45, 0.6, 0.75, 0.9],
+                    ),
                   ),
                 ),
               ),
