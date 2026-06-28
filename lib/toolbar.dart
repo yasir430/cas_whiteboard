@@ -22,9 +22,11 @@ class Toolbar extends StatefulWidget {
     required this.onPenTap,
     required this.tool,
     required this.onShapeSelected,
-    required this.onHandTap
+    required this.onHandTap,
+    required this.onGalleryTap,
+    this.opacity = 0.0,
   });
-  
+
   final double height;
   final double width;
 
@@ -38,8 +40,10 @@ class Toolbar extends StatefulWidget {
   final ValueChanged<double> onEraserTap; // Updated Type here
   final VoidCallback onPenTap;
   final VoidCallback onHandTap;
+  final VoidCallback onGalleryTap;
   final Tool tool;
   final SelectedShape onShapeSelected;
+  final double opacity;
 
   @override
   State<Toolbar> createState() => _ToolbarState();
@@ -56,10 +60,11 @@ class _ToolbarState extends State<Toolbar> {
           Expanded(
             flex: 10,
             child: Padding(
-              padding: EdgeInsets.only( // Simplified from EdgeInsetsGeometry.only
-                bottom: widget.height * 0.02,
-                left: widget.width * 0.2,
-                right: widget.width * 0.2,
+              padding: EdgeInsets.only(
+                // Simplified from EdgeInsetsGeometry.only
+                bottom: 15,
+                left: 280,
+                right: 280,
               ),
               child: Container(
                 decoration: BoxDecoration(
@@ -77,19 +82,22 @@ class _ToolbarState extends State<Toolbar> {
                   children: [
                     Spacer(flex: 50),
                     Expanded(
-                      flex: 60,
-                      child: SvgPicture.asset(
-                        height: double.infinity,
-                        'icons/square.svg',
-                        colorFilter: ColorFilter.mode(
-                          Colors.black,
-                          BlendMode.srcIn,
+                      flex: 100,
+                      child: GestureDetector(
+                        onTap: widget.onGalleryTap,
+                        behavior: HitTestBehavior.opaque,
+                        child: Tooltip(
+                          message: 'Template Images',
+                          child: SvgPicture.asset(
+                            height: double.infinity,
+                            'icons/gallery2.svg',
+                          ),
                         ),
                       ),
                     ),
-                    Spacer(flex: 20),
+                    Spacer(flex: 40),
                     Expanded(flex: 3, child: Line(height: widget.height)),
-                    Spacer(flex: 20),
+                    Spacer(flex: 40),
                     Expanded(
                       flex: 120,
                       child: GestureDetector(
@@ -102,7 +110,7 @@ class _ToolbarState extends State<Toolbar> {
                       ),
                     ),
                     Spacer(flex: 10),
-                    
+
                     // --- MODIFIED ERASER WIDGET ---
                     Expanded(
                       flex: 120,
@@ -115,7 +123,11 @@ class _ToolbarState extends State<Toolbar> {
                             value: 10.0,
                             child: Row(
                               children: [
-                                Icon(Icons.circle, size: 10, color: Colors.black54),
+                                Icon(
+                                  Icons.circle,
+                                  size: 10,
+                                  color: Colors.black54,
+                                ),
                                 SizedBox(width: 12),
                                 Text('Small Eraser'),
                               ],
@@ -125,7 +137,11 @@ class _ToolbarState extends State<Toolbar> {
                             value: 20.0,
                             child: Row(
                               children: [
-                                Icon(Icons.circle, size: 16, color: Colors.black54),
+                                Icon(
+                                  Icons.circle,
+                                  size: 16,
+                                  color: Colors.black54,
+                                ),
                                 SizedBox(width: 12),
                                 Text('Medium Eraser'),
                               ],
@@ -135,7 +151,11 @@ class _ToolbarState extends State<Toolbar> {
                             value: 40.0,
                             child: Row(
                               children: [
-                                Icon(Icons.circle, size: 24, color: Colors.black54),
+                                Icon(
+                                  Icons.circle,
+                                  size: 24,
+                                  color: Colors.black54,
+                                ),
                                 SizedBox(width: 12),
                                 Text('Large Eraser'),
                               ],
@@ -149,8 +169,8 @@ class _ToolbarState extends State<Toolbar> {
                         ),
                       ),
                     ),
-                    // --------------------------------
 
+                    // --------------------------------
                     Spacer(flex: 30),
                     Expanded(flex: 3, child: Line(height: widget.height)),
                     Spacer(flex: 30),
@@ -165,7 +185,7 @@ class _ToolbarState extends State<Toolbar> {
                     ),
                     Spacer(flex: 30),
                     Expanded(flex: 3, child: Line(height: widget.height)),
-                    Spacer(flex: 30),
+                    Spacer(flex: 10),
                     Expanded(
                       flex: 679,
                       child: StrokeData(
@@ -175,7 +195,7 @@ class _ToolbarState extends State<Toolbar> {
                         width: widget.width,
                       ),
                     ),
-                    Spacer(flex: 30),
+                    Spacer(flex: 10),
                     Expanded(flex: 3, child: Line(height: widget.height)),
                     Spacer(flex: 30),
                     Expanded(
@@ -184,20 +204,19 @@ class _ToolbarState extends State<Toolbar> {
                         onTap: widget.onHandTap,
                         child: IconContainer(
                           height: widget.height,
-                          opacity: widget.tool == Tool.hand ? 0.2 : 0.0,
+                          opacity: widget.opacity,
                           icon: 'icons/hand.svg',
                         ),
                       ),
                     ),
-                    Spacer(flex: 10),
+                    Spacer(flex: 20),
                     Expanded(
                       flex: 120,
                       child: IconContainer(
                         height: widget.height,
-                        icon: 'icons/text.svg',
+                        icon: 'icons/table.svg',
                       ),
                     ),
-                    Spacer(flex: 10),
                     Expanded(
                       flex: 120,
                       child: PopupMenuButton<ShapeType>(
@@ -252,9 +271,9 @@ class _ToolbarState extends State<Toolbar> {
                         ),
                       ),
                     ),
-                    Spacer(flex: 30),
+                    Spacer(flex: 20),
                     Expanded(flex: 3, child: Line(height: widget.height)),
-                    Spacer(flex: 30),
+                    Spacer(flex: 20),
                     Expanded(
                       flex: 120,
                       child: GestureDetector(
@@ -308,7 +327,7 @@ class _ToolbarState extends State<Toolbar> {
                         ),
                       ),
                     ),
-                    Spacer(flex: 50),
+                    Spacer(flex: 30),
                   ],
                 ),
               ),
